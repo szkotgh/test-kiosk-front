@@ -1,38 +1,295 @@
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Roboto', 'Oxygen',
+    'Ubuntu', 'Cantarell', 'Fira Sans', 'Droid Sans', 'Helvetica Neue',
+    sans-serif;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  overflow-x: hidden;
+  /* 세로 환경 최적화 */
+  width: 100vw;
+  height: 100vh;
+  overflow: hidden;
+}
+
 .App {
   text-align: center;
+  width: 100vw;
+  height: 100vh;
+  max-width: 1080px;
+  max-height: 1920px;
+  margin: 0 auto;
+  position: relative;
+  overflow: hidden;
 }
 
-.App-logo {
-  height: 40vmin;
-  pointer-events: none;
-}
-
-@media (prefers-reduced-motion: no-preference) {
-  .App-logo {
-    animation: App-logo-spin infinite 20s linear;
-  }
-}
-
-.App-header {
-  background-color: #282c34;
-  min-height: 100vh;
+/* 세로 환경을 위한 기본 레이아웃 */
+.vertical-container {
+  width: 100%;
+  height: 100%;
   display: flex;
   flex-direction: column;
   align-items: center;
   justify-content: center;
-  font-size: calc(10px + 2vmin);
-  color: white;
 }
 
-.App-link {
-  color: #61dafb;
+/* 스크롤바 스타일링 */
+::-webkit-scrollbar {
+  width: 8px;
 }
 
-@keyframes App-logo-spin {
-  from {
-    transform: rotate(0deg);
+::-webkit-scrollbar-track {
+  background: #f1f1f1;
+  border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #c1c1c1;
+  border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #a8a8a8;
+}
+
+/* 버튼 기본 스타일 - 세로 환경 최적화 */
+button {
+  font-family: inherit;
+  cursor: pointer;
+  border: none;
+  outline: none;
+  transition: all 0.3s ease;
+  /* 세로 환경에서 터치하기 쉽게 */
+  min-height: 60px;
+  min-width: 120px;
+  font-size: 18px;
+  border-radius: 8px;
+}
+
+button:disabled {
+  cursor: not-allowed;
+  opacity: 0.6;
+}
+
+/* 입력 필드 기본 스타일 - 세로 환경 최적화 */
+input, select, textarea {
+  font-family: inherit;
+  border: 1px solid #ddd;
+  border-radius: 8px;
+  padding: 16px 20px;
+  font-size: 18px;
+  transition: border-color 0.3s ease;
+  /* 세로 환경에서 터치하기 쉽게 */
+  min-height: 60px;
+}
+
+input:focus, select:focus, textarea:focus {
+  outline: none;
+  border-color: #3498db;
+  box-shadow: 0 0 0 2px rgba(52, 152, 219, 0.2);
+}
+
+/* 링크 기본 스타일 */
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+/* 이미지 기본 스타일 */
+img {
+  max-width: 100%;
+  height: auto;
+}
+
+/* 세로 환경을 위한 카드 레이아웃 */
+.vertical-card {
+  width: 90%;
+  max-width: 800px;
+  margin: 20px auto;
+  border-radius: 16px;
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.1);
+  overflow: hidden;
+}
+
+/* 세로 환경을 위한 그리드 레이아웃 */
+.vertical-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+  gap: 20px;
+  padding: 20px;
+  width: 100%;
+}
+
+/* 세로 환경을 위한 버튼 그룹 */
+.vertical-button-group {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+  width: 100%;
+  padding: 20px;
+}
+
+.vertical-button-group.horizontal {
+  flex-direction: row;
+  justify-content: center;
+}
+
+/* 세로 환경을 위한 헤더 */
+.vertical-header {
+  width: 100%;
+  padding: 30px 20px;
+  background: linear-gradient(135deg, #ffd700 0%, #ffed4e 100%);
+  color: #333;
+  text-align: center;
+}
+
+.vertical-header h1 {
+  font-size: 2.5rem;
+  margin-bottom: 10px;
+}
+
+.vertical-header p {
+  font-size: 1.2rem;
+  opacity: 0.9;
+}
+
+/* 세로 환경을 위한 푸터 */
+.vertical-footer {
+  width: 100%;
+  padding: 20px;
+  background: #f8f9fa;
+  text-align: center;
+  margin-top: auto;
+}
+
+/* 반응형 디자인을 위한 미디어 쿼리 - 세로 환경 최적화 */
+@media (max-width: 1080px) {
+  .App {
+    max-width: 100vw;
   }
-  to {
-    transform: rotate(360deg);
+  
+  .vertical-header h1 {
+    font-size: 2rem;
   }
+  
+  .vertical-header p {
+    font-size: 1rem;
+  }
+}
+
+@media (max-width: 768px) {
+  body {
+    font-size: 16px;
+  }
+  
+  button {
+    min-height: 50px;
+    min-width: 100px;
+    font-size: 16px;
+  }
+  
+  input, select, textarea {
+    min-height: 50px;
+    font-size: 16px;
+  }
+  
+  .vertical-header h1 {
+    font-size: 1.8rem;
+  }
+  
+  .vertical-header p {
+    font-size: 0.9rem;
+  }
+}
+
+@media (max-width: 480px) {
+  body {
+    font-size: 14px;
+  }
+  
+  button {
+    min-height: 45px;
+    min-width: 90px;
+    font-size: 14px;
+  }
+  
+  input, select, textarea {
+    min-height: 45px;
+    font-size: 14px;
+  }
+  
+  .vertical-header h1 {
+    font-size: 1.5rem;
+  }
+  
+  .vertical-header p {
+    font-size: 0.8rem;
+  }
+}
+
+/* 세로 환경을 위한 스크롤 컨테이너 */
+.scroll-container {
+  flex: 1;
+  overflow-y: auto;
+  overflow-x: hidden;
+  width: 100%;
+  padding: 20px;
+}
+
+/* 세로 환경을 위한 모달 스타일 */
+.vertical-modal {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100vw;
+  height: 100vh;
+  background: rgba(0, 0, 0, 0.8);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 1000;
+}
+
+/* 노란색 테마 컬러 */
+:root {
+  --primary-yellow: #ffd700;
+  --secondary-yellow: #ffed4e;
+  --accent-yellow: #ffeb3b;
+  --dark-yellow: #f57f17;
+  --light-yellow: #fff9c4;
+}
+
+.vertical-modal-content {
+  background: white;
+  border-radius: 20px;
+  padding: 30px;
+  max-width: 90%;
+  max-height: 90%;
+  overflow-y: auto;
+  position: relative;
+}
+
+/* 세로 환경을 위한 네비게이션 */
+.vertical-nav {
+  position: fixed;
+  bottom: 0;
+  left: 0;
+  width: 100%;
+  background: white;
+  border-top: 2px solid #e9ecef;
+  padding: 15px;
+  z-index: 100;
+}
+
+.vertical-nav-content {
+  display: flex;
+  justify-content: space-around;
+  align-items: center;
+  max-width: 1080px;
+  margin: 0 auto;
 }
